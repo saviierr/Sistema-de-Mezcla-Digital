@@ -1,0 +1,10 @@
+# docs
+
+Documentación del proyecto.
+
+| Archivo | Contenido |
+| --- | --- |
+| [`NEURA_MIX_requisitos_y_arquitectura_cloud.md`](NEURA_MIX_requisitos_y_arquitectura_cloud.md) | Requisitos funcionales y no funcionales, arquitectura, servicios AWS, SDK, integración y caso de uso de IA (entrega S6). |
+| [`NEURA_MIX_requisitos_y_arquitectura_cloud.pdf`](NEURA_MIX_requisitos_y_arquitectura_cloud.pdf) | El mismo documento en PDF. |
+| [`diagramas/NEURA_MIX_arquitectura_AWS.drawio`](diagramas/NEURA_MIX_arquitectura_AWS.drawio) | Diagrama de arquitectura editable en Draw.io (diagrams.net), con iconos oficiales de AWS. |
+| [`diagramas/NEURA_MIX_arquitectura_AWS.png`](diagramas/NEURA_MIX_arquitectura_AWS.png) | Imagen del diagrama de arquitectura con los 8 pasos del flujo principal. |

@@ -1,0 +1,32 @@
+# Pipeline básico de NEURA MIX
+stages:
+  - validate
+  - test
+  - deploy
+
+validate:
+  stage: validate
+  image: alpine:3.20
+  script:
+    - for d in frontend backend ai-service infra tests docs; do test -d "$d" || { echo "Falta $d/"; exit 1; }; done
+    - grep -qi "<html" frontend/live-console/index.html
+    - echo "Estructura y maquetación correctas"
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install --quiet pytest
+    - pytest -v tests/
+
+pages:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - mkdir -p public
+    - cp -r frontend/live-console/. public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
