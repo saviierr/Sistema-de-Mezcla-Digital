@@ -14,6 +14,14 @@ def test_live_console():
     assert "<html" in html.lower()
 
 
+def test_aplicacion_web():
+    app = RAIZ / "frontend" / "app"
+    assert (app / "package.json").is_file(), "falta frontend/app/package.json"
+    assert (app / "index.html").is_file()
+    for pagina in ["Login", "Dashboard", "Library", "SongDetail", "Recommendations", "LiveConsole", "Lab"]:
+        assert (app / "src" / "pages" / f"{pagina}.tsx").is_file(), f"falta la pantalla {pagina}"
+
+
 def test_documentacion():
     docs = RAIZ / "docs"
     assert (docs / "NEURA_MIX_requisitos_y_arquitectura_cloud.md").is_file()

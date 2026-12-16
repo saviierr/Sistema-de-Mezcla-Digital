@@ -1,7 +1,8 @@
-# Pipeline básico de NEURA MIX
+# Pipeline de NEURA MIX
 stages:
   - validate
   - test
+  - build
   - deploy
 
 validate:
@@ -9,24 +10,50 @@ validate:
   image: alpine:3.20
   script:
     - for d in frontend backend ai-service infra tests docs; do test -d "$d" || { echo "Falta $d/"; exit 1; }; done
-    - grep -qi "<html" frontend/live-console/index.html
-    - echo "Estructura y maquetación correctas"
+    - test -f frontend/app/package.json
+    - test -f docs/diagramas/NEURA_MIX_arquitectura_AWS.drawio
+    - echo "Estructura correcta"
 
-test:
+estructura:
   stage: test
   image: python:3.12-slim
   script:
     - pip install --quiet pytest
     - pytest -v tests/
 
+frontend:
+  stage: test
+  image: node:22-alpine
+  cache:
+    key:
+      files: [frontend/app/package-lock.json]
+    paths: [frontend/app/node_modules/]
+  script:
+    - cd frontend/app
+    - npm ci --no-audit --no-fund
+    - npm run typecheck
+    - npm test
+
+build:
+  stage: build
+  image: node:22-alpine
+  script:
+    - cd frontend/app
+    - npm ci --no-audit --no-fund
+    - npm run build
+  artifacts:
+    paths: [frontend/app/dist]
+    expire_in: 1 week
+
 pages:
   stage: deploy
   image: alpine:3.20
+  needs: [build]
   script:
-    - mkdir -p public
-    - cp -r frontend/live-console/. public/
+    - mkdir -p public/live-console-v1
+    - cp -r frontend/app/dist/. public/
+    - cp -r frontend/live-console/. public/live-console-v1/
   artifacts:
-    paths:
-      - public
+    paths: [public]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

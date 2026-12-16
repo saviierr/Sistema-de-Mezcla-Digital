@@ -2,6 +2,7 @@
 
 Panel web de NEURA MIX que se ejecuta en el navegador.
 
-- `live-console/`: maquetación actual de la Live Console (cabina con dos platos, formas de onda, panel de recomendación de IA y biblioteca). Es un único archivo HTML autocontenido.
+- [`app/`](app/): aplicación React + TypeScript (Vite) con las pantallas principales, la navegación y el motor de audio en el navegador. Ver [app/README.md](app/README.md) para ejecutarla en local.
+- [`live-console/`](live-console/): primera maquetación de la Live Console (archivo HTML autocontenido). Se conserva como referencia; su motor de análisis y mezcla se reutilizó en `app/`.
 
-Más adelante aquí vivirá la aplicación React con Web Audio API, que consume la API del `backend/` y se publica en S3 + CloudFront.
+En la versión desplegada, `app/` se publica en S3 + CloudFront y consume la API del `backend/`.
