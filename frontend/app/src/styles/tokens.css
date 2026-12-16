@@ -1,0 +1,33 @@
+/* Tokens del sistema de diseño NEURA MIX (mismos nombres que las variables de Figma). */
+:root {
+  --bg-base: #0a0c11;
+  --bg-surface: #11141b;
+  --bg-elevated: #181c25;
+  --bg-hover: #1f2430;
+  --border-subtle: #232836;
+  --border-strong: #323949;
+  --text-primary: #eceef3;
+  --text-secondary: #9aa1b2;
+  --text-muted: #6f7687;
+  --accent-brand: #8b5cf6;
+  --accent-brand-soft: #2a1f4a;
+  --accent-ia: #a78bfa;
+  --accent-rules: #38bdf8;
+  --deck-a: #2dd4bf;
+  --deck-b: #fb923c;
+  --state-ok: #34d399;
+  --state-warn: #fbbf24;
+  --state-error: #f87171;
+  --state-info: #60a5fa;
+  --energy-low: #3b82f6;
+  --energy-mid: #a3e635;
+  --energy-high: #f43f5e;
+
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-24: 24px; --space-32: 32px; --space-48: 48px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-pill: 999px;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-data: 'JetBrains Mono', ui-monospace, monospace;
+  --sidebar-w: 240px;
+}
